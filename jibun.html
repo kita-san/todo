@@ -5,6 +5,7 @@
   <title>10分あったら何やる？</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
+    * {box-sizing: border-box;}
     body {
       font-family: sans-serif;
       text-align: center;
@@ -12,7 +13,7 @@
     }
     h1 {font-size: 1.3rem;}
     button {
-      padding: 10px 20px;
+      padding: 4px 20px 6px;
       font-size: 18px;
       cursor: pointer;
       background: #4CAF50;
@@ -21,43 +22,148 @@
       border-radius: 8px;
     }
     a {color: inherit;}
+    #inputArea {
+      display: flex;
+      justify-content: center;
+      max-width: 320px;
+      margin: auto;
+    }
+    #inputArea input[type="text"] {
+      font-size: 1rem;
+      padding: 8px;
+      vertical-align: 2px;
+      margin-right: 8px;
+    }
+    #taskList {
+      max-width: 320px;
+      text-align: left;
+      margin: auto;
+      padding-left: 0;
+    }
+    #taskList li {
+      display: flex;
+      justify-content: space-between;
+      list-style-type: none;
+      padding: 5px;
+      border-bottom: 1px solid #ccc;
+    }
+    #taskList li p {margin: 1px;}
+    #taskList button {
+      padding: 1px 10px 2px;
+      font-size: .8rem;
+    }
     #result {
       margin-top: 20px;
       font-size: 20px;
+      padding: 30px 0 50px;
     }
   </style>
 </head>
 <body>
-  <p style="text-align: right;margin-bottom: 60px;color: #ccc;"><a href="index.html">10分（家事用）</a>｜<a href="oyatu.html">今日のおやつ</a></p>
+  <p style="text-align: right;margin-bottom: 20px;color: #ccc;"><a href="index.html" target="_blank" rel="noopener">10分（家事用）</a>｜<a href="oyatu.html" target="_blank" rel="noopener">今日のおやつ</a></p>
   <h1>10分あったら何やる？（自分用）</h1>
-  <button onclick="drawTask()">クリック！</button>
+  <button id="drawBtn">ランダムで決める</button>
   <div id="result"></div>
-  
+
+  <hr>
+
+  <h2>タスクを新規追加</h2>
+  <div id="inputArea">
+    <input type="text" id="taskInput" placeholder="タスクを入力">
+    <button id="addBtn">追加</button>
+  </div>
+
+  <hr style="margin-block: 2rem;">
+  <h2>タスク管理</h2>
+  <ul id="taskList"></ul>
+
   <script>
-    const tasks = [
+    const STORAGE_KEY = "myTasks"; // ★ここが違う
+    // --- 初期データ ---
+    const defaultTasks = [
       "水を100cc飲む",
       "英語の勉強",
       "読書",
       "走る",
-      "筋トレ or スクワット15回 or プランク30秒",
+      "スクワット15回 or プランク30秒",
       "数学の勉強",
       "ジャーナリング",
       "絵を描く"
     ];
 
-    let lastIndex = -1; // 前回の結果を記録
+    // --- 状態 ---
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultTasks;
+    let lastTaskIndex = -1;
 
-    function drawTask() {
-      let randomIndex;
+    // --- DOM ---
+    const resultEl = document.getElementById("result");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
 
+    // --- ランダム表示 ---
+    document.getElementById("drawBtn").addEventListener("click", () => {
+      if (tasks.length === 0) return;
+
+      let taskIndex;
       do {
-        randomIndex = Math.floor(Math.random() * tasks.length);
-      } while (randomIndex === lastIndex);
+        taskIndex = Math.floor(Math.random() * tasks.length);
+      } while (taskIndex === lastTaskIndex && tasks.length > 1);
 
-      lastIndex = randomIndex;
+      lastTaskIndex = taskIndex;
+      resultEl.textContent = tasks[taskIndex];
+    });
 
-      document.getElementById("result").textContent = tasks[randomIndex];
+    // --- タスク追加 ---
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const value = taskInput.value.trim();
+      if (!value) return;
+
+      tasks.push(value);
+      taskInput.value = "";
+
+      saveTasks();
+      renderTasks();
+    });
+
+    // --- タスク削除 ---
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
     }
+
+    // --- 保存 ---
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    // --- 描画 ---
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        // ★ pタグを作る
+        const p = document.createElement("p");
+        p.textContent = task;
+
+        // 削除ボタン
+        const btn = document.createElement("button");
+        btn.textContent = "削除";
+        btn.style.marginLeft = "10px";
+        btn.onclick = () => deleteTask(index);
+
+        // liに追加
+        li.appendChild(p);
+        li.appendChild(btn);
+
+        taskList.appendChild(li);
+      });
+    }
+
+    // 初期表示
+    renderTasks();
   </script>
 
 </body>

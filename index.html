@@ -55,30 +55,32 @@
     #result {
       margin-top: 20px;
       font-size: 20px;
+      padding: 30px 0 50px;
     }
   </style>
 </head>
 <body>
-  <p style="text-align: right;margin-bottom: 20px;color: #ccc;"><a href="jibun.html">10分（自分用）</a>｜<a href="oyatu.html">今日のおやつ</a></p>
+  <p style="text-align: right;margin-bottom: 20px;color: #ccc;"><a href="jibun.html" target="_blank" rel="noopener">10分（自分用）</a>｜<a href="oyatu.html" target="_blank" rel="noopener">今日のおやつ</a></p>
   <h1>10分あったら何やる？（みんな用）</h1>
   <button id="drawBtn">ランダムで決める</button>
   <div id="result"></div>
 
   <hr>
 
-  <h2>タスク管理</h2>
+  <h2>タスクを新規追加</h2>
   <div id="inputArea">
     <input type="text" id="taskInput" placeholder="タスクを入力">
     <button id="addBtn">追加</button>
   </div>
 
   <hr style="margin-block: 2rem;">
-
+  <h2>タスク管理</h2>
   <ul id="taskList"></ul>
 
   <script>
+    const STORAGE_KEY = "kajiTasks"; // ★ここが違う
     // --- 初期データ ---
-    const defaultKajiTasks = [
+    const defaultTasks = [
       "テーブルを片付ける",
       "水を100cc飲む",
       "台所の床掃除",
@@ -95,7 +97,7 @@
     ];
 
     // --- 状態 ---
-    let tasks = JSON.parse(localStorage.getItem("tasks")) || defaultKajiTasks;
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultTasks;
     let lastTaskIndex = -1;
 
     // --- DOM ---
@@ -137,7 +139,7 @@
 
     // --- 保存 ---
     function saveTasks() {
-      localStorage.setItem("tasks", JSON.stringify(tasks));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     }
 
     // --- 描画 ---
