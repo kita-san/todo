@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>10分あったら何やる？</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 20px;
+    }
+    h1 {font-size: 1.3rem;}
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    a {color: inherit;}
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <p style="text-align: right;margin-bottom: 60px;color: #ccc;"><a href="index.html">10分（家事用）</a>｜<a href="oyatu.html">今日のおやつ</a></p>
+  <h1>10分あったら何やる？（自分用）</h1>
+  <button onclick="drawTask()">クリック！</button>
+  <div id="result"></div>
+  
+  <script>
+    const tasks = [
+      "水を100cc飲む",
+      "英語の勉強",
+      "読書",
+      "走る",
+      "筋トレ or スクワット15回 or プランク30秒",
+      "数学の勉強",
+      "ジャーナリング",
+      "絵を描く"
+    ];
+
+    let lastIndex = -1; // 前回の結果を記録
+
+    function drawTask() {
+      let randomIndex;
+
+      do {
+        randomIndex = Math.floor(Math.random() * tasks.length);
+      } while (randomIndex === lastIndex);
+
+      lastIndex = randomIndex;
+
+      document.getElementById("result").textContent = tasks[randomIndex];
+    }
+  </script>
+
+</body>
+</html>
