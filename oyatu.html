@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今日のおやつ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 20px;
+    }
+    h1 {font-size: 1.5rem;}
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    a {color: inherit;}
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <p style="text-align: right;margin-bottom: 60px;color: #ccc;"><a href="jibun.html" target="_blank" rel="noopener">10分（自分用）</a>｜<a href="index.html" target="_blank" rel="noopener">10分（みんな用）</a></p>
+  <h1>今日のおやつ</h1>
+  <button onclick="drawSnack()">クリック！</button>
+  <div id="result"></div>
+
+  <script>
+    const snacks = [
+      "かまぼこ、だてまき",
+      "さきいか、チータラ、アーモンド小魚",
+      "大豆のおやつ",
+      "ヨーグルト",
+      "ゆでたまご",
+      "ガム",
+      "チーズ"
+    ];
+
+    let lastIndex = -1; // 前回の結果を記録
+
+    function drawSnack() {
+      let randomIndex;
+
+      do {
+        randomIndex = Math.floor(Math.random() * snacks.length);
+      } while (randomIndex === lastIndex);
+
+      lastIndex = randomIndex;
+
+      document.getElementById("result").textContent = snacks[randomIndex];
+    }
+  </script>
+
+</body>
+</html>
